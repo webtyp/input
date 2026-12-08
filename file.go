@@ -14,6 +14,11 @@ type FileKind interface {
 	ValidateFile(data []byte) (filetype.Type, error)
 	// MaxBytes is the largest file accepted.
 	MaxBytes() int
+	// Accepts reports whether a file of type t is allowed, before any file exists: a screen offers «Take photo» on a
+	// field that accepts the JPEG a camera gives.
+	//
+	//	if kind.Accepts(filetype.JPEG) { /* offer the camera */ }
+	Accepts(t filetype.Type) bool
 }
 
 type file struct {
@@ -45,6 +50,8 @@ func (f *file) Clone(parentID, name string) Input {
 }
 
 func (f *file) MaxBytes() int { return f.maxBytes }
+
+func (f *file) Accepts(t filetype.Type) bool { return f.allowed.Allows(t) }
 
 func (f *file) ValidateFile(data []byte) (filetype.Type, error) {
 	if f.maxBytes > 0 && len(data) > f.maxBytes {

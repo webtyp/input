@@ -35,3 +35,4 @@
 | [TestFileKinds_StoreText](../tests/file_kinds_test.go) | each of the five: `Storage()` is `model.FieldText`, `Name()` is `"file"`, `MaxBytes()` is the number given |
 | [TestSearchableText_ShortFreeTextKindsEnter](../tests/searchable_text_test.go) | `Text`, `Phone`, `Email`, `Rut` implement `model.SearchableText` |
 | [TestSearchableText_OtherKindsStayOut](../tests/searchable_text_test.go) | `Textarea`, `Address`, `Select`, `Checkbox`, `Gender`, `Password` do not implement it |
+| [TestFile_AcceptsAnswersWhichTypesTheFieldTakes](../tests/file_test.go) | `input.ScanFile(1024).Accepts(filetype.JPEG)` → true; `input.DocumentFile(1024).Accepts(filetype.JPEG)` → false |

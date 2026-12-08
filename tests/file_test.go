@@ -97,3 +97,12 @@ func TestFile_CloneKeepsTheRules(t *testing.T) {
 		t.Errorf("expected error when validating svg on cloned input, got nil")
 	}
 }
+
+func TestFile_AcceptsAnswersWhichTypesTheFieldTakes(t *testing.T) {
+	if !input.ScanFile(1024).Accepts(filetype.JPEG) {
+		t.Error("a scan field takes the JPEG a camera gives")
+	}
+	if input.DocumentFile(1024).Accepts(filetype.JPEG) {
+		t.Error("a document field takes no photo")
+	}
+}
