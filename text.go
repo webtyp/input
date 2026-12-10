@@ -1,11 +1,5 @@
 package input
 
-
-
-
-
-
-
 type text struct{ Base }
 
 // Text creates a new Text input instance.

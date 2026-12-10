@@ -1,11 +1,5 @@
 package input
 
-
-
-
-
-
-
 type address struct{ Base }
 
 // Address creates a new Address input instance.

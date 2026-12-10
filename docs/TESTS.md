@@ -36,3 +36,4 @@
 | [TestSearchableText_ShortFreeTextKindsEnter](../tests/searchable_text_test.go) | `Text`, `Phone`, `Email`, `Rut` implement `model.SearchableText` |
 | [TestSearchableText_OtherKindsStayOut](../tests/searchable_text_test.go) | `Textarea`, `Address`, `Select`, `Checkbox`, `Gender`, `Password` do not implement it |
 | [TestFile_AcceptsAnswersWhichTypesTheFieldTakes](../tests/file_test.go) | `input.ScanFile(1024).Accepts(filetype.JPEG)` → true; `input.DocumentFile(1024).Accepts(filetype.JPEG)` → false |
+| [TestFile_KeepsFullQualityStopsThePhotoShrinking](../tests/file_test.go) | `input.ScanFile(1024).ShrinksPhotos()` → true; `input.ScanFile(1024).KeepsFullQuality()`: `ShrinksPhotos()` → false, also on its `Clone`; `Accepts(filetype.PDF)` and `MaxBytes()` unchanged |

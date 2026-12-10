@@ -8,9 +8,9 @@ import (
 
 var (
 	pngBytes = []byte{0x89, 'P', 'N', 'G', 0x0D, 0x0A, 0x1A, 0x0A, 0, 0}
-	pdf = []byte("%PDF-1.7\x00\x00")
-	mp4 = []byte{0, 0, 0, 0x18, 'f', 't', 'y', 'p', 'i', 's', 'o', 'm', 0, 0}
-	wav = []byte("RIFF\x24\x00\x00\x00WAVEfmt \x00\x00")
+	pdf      = []byte("%PDF-1.7\x00\x00")
+	mp4      = []byte{0, 0, 0, 0x18, 'f', 't', 'y', 'p', 'i', 's', 'o', 'm', 0, 0}
+	wav      = []byte("RIFF\x24\x00\x00\x00WAVEfmt \x00\x00")
 )
 
 func TestImageFile_AcceptsImageRejectsPDF(t *testing.T) {

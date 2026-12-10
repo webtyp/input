@@ -1,11 +1,5 @@
 package input
 
-
-
-
-
-
-
 type password struct{ Base }
 
 // Password creates a new Password input instance: a Text-shaped charset

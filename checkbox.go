@@ -1,10 +1,5 @@
 package input
 
-
-
-
-
-
 import "webtyp.com/fmt"
 
 // checkbox represents a boolean input field.

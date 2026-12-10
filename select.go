@@ -2,9 +2,6 @@ package input
 
 import "webtyp.com/fmt"
 
-
-
-
 type select_ struct{ Base }
 
 // Select creates a new Select input instance. opts, when given, becomes the

@@ -9,7 +9,7 @@ import (
 )
 
 var (
-	png = []byte{0x89, 'P', 'N', 'G', 0x0D, 0x0A, 0x1A, 0x0A, 0, 0}
+	png      = []byte{0x89, 'P', 'N', 'G', 0x0D, 0x0A, 0x1A, 0x0A, 0, 0}
 	svgBytes = []byte("<svg xmlns='http://www.w3.org/2000/svg'></svg>")
 )
 
@@ -104,5 +104,21 @@ func TestFile_AcceptsAnswersWhichTypesTheFieldTakes(t *testing.T) {
 	}
 	if input.DocumentFile(1024).Accepts(filetype.JPEG) {
 		t.Error("a document field takes no photo")
+	}
+}
+
+func TestFile_KeepsFullQualityStopsThePhotoShrinking(t *testing.T) {
+	if !input.ScanFile(1024).ShrinksPhotos() {
+		t.Error("a file field shrinks its photos unless it says otherwise")
+	}
+	full := input.ScanFile(1024).KeepsFullQuality()
+	if full.ShrinksPhotos() {
+		t.Error("a field that keeps full quality sends its photos as they are")
+	}
+	if full.Clone("form", "file").(input.FileKind).ShrinksPhotos() {
+		t.Error("the clone a form draws keeps full quality too")
+	}
+	if !full.Accepts(filetype.PDF) || full.MaxBytes() != 1024 {
+		t.Error("keeping full quality changes nothing else of the kind")
 	}
 }

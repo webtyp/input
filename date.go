@@ -1,10 +1,5 @@
 package input
 
-
-
-
-
-
 import "webtyp.com/fmt"
 
 type date struct{ Base }

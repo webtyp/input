@@ -1,11 +1,5 @@
 package input
 
-
-
-
-
-
-
 type search_ struct{ Base }
 
 // Search creates a new Search input instance.

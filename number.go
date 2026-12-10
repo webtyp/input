@@ -1,11 +1,5 @@
 package input
 
-
-
-
-
-
-
 type number struct{ Base }
 
 // Number creates a new number input instance.

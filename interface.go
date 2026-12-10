@@ -1,6 +1,6 @@
 package input
-import "webtyp.com/model"
 
+import "webtyp.com/model"
 
 import (
 	"webtyp.com/fmt"

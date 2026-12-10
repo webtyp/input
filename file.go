@@ -19,12 +19,21 @@ type FileKind interface {
 	//
 	//	if kind.Accepts(filetype.JPEG) { /* offer the camera */ }
 	Accepts(t filetype.Type) bool
+	// KeepsFullQuality returns this kind with its photos kept as they are: a photo dropped on the field is sent
+	// untouched and the camera takes every pixel it gives (JPEG 0.95), for pictures examined closely (a lesion,
+	// an endoscopy). Without it a photo is made smaller before it is sent (at most 1920 px, a few hundred kilobytes).
+	//
+	//	{Name: "file", Type: input.ScanFile(25 << 20).KeepsFullQuality()}
+	KeepsFullQuality() FileKind
+	// ShrinksPhotos reports whether a photo is made smaller before it is sent: true unless KeepsFullQuality.
+	ShrinksPhotos() bool
 }
 
 type file struct {
 	Base
-	allowed  filetype.Allowlist
-	maxBytes int
+	allowed     filetype.Allowlist
+	maxBytes    int
+	fullQuality bool
 }
 
 // File creates the kind of a file field. allowed lists the accepted types (filetype.Images for raster images; never
@@ -52,6 +61,14 @@ func (f *file) Clone(parentID, name string) Input {
 func (f *file) MaxBytes() int { return f.maxBytes }
 
 func (f *file) Accepts(t filetype.Type) bool { return f.allowed.Allows(t) }
+
+func (f *file) KeepsFullQuality() FileKind {
+	c := *f
+	c.fullQuality = true
+	return &c
+}
+
+func (f *file) ShrinksPhotos() bool { return !f.fullQuality }
 
 func (f *file) ValidateFile(data []byte) (filetype.Type, error) {
 	if f.maxBytes > 0 && len(data) > f.maxBytes {

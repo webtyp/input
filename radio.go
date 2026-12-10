@@ -2,9 +2,6 @@ package input
 
 import "webtyp.com/fmt"
 
-
-
-
 type radio struct{ Base }
 
 // Radio creates a new Radio input instance. opts, when given, becomes the

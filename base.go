@@ -255,4 +255,3 @@ func (b *Base) IsFullWidth() bool {
 func (b *Base) SetFullWidth(v bool) {
 	b.FullWidth = v
 }
-
