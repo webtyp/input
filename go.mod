@@ -8,7 +8,7 @@ require (
 )
 
 require (
-	webtyp.com/country v0.0.2
+	webtyp.com/country v0.0.6
 	webtyp.com/filetype v0.1.5
 	webtyp.com/lang v0.1.25
 )
