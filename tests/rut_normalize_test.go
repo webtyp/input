@@ -26,3 +26,23 @@ func TestNormalizeRUT_AnyWayItIsWritten(t *testing.T) {
 		t.Errorf("RutCheckDigit(12345678) = %q, want 5", d)
 	}
 }
+
+func TestFormatRUTSeparatesThousandsInEveryWayOfWritingIt(t *testing.T) {
+	tests := []struct{ name, in, want string }{
+		{"canonical", "5992741-8", "5.992.741-8"},
+		{"already formatted", "5.992.741-8", "5.992.741-8"},
+		{"spaces and no hyphen", " 5992741 8 ", "5.992.741-8"},
+		{"leading zero", "05992741-8", "5.992.741-8"},
+		{"check digit K", "19797320-k", "19.797.320-K"},
+		{"short body", "1-9", "1-9"},
+		{"invalid check digit is shown untouched", "5992741-1", "5992741-1"},
+		{"not a RUT is shown untouched", "hello", "hello"},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := input.FormatRUT(tc.in); got != tc.want {
+				t.Errorf("FormatRUT(%q) = %q, want %q", tc.in, got, tc.want)
+			}
+		})
+	}
+}

@@ -38,6 +38,11 @@ no `errors` or `strconv` from the standard library.
 | `Text` | `text` | Letters, Numbers, `. , ( )`, Min: 2, Max: 100 |
 | `Textarea` | `textarea` | Wide char set incl. `\n`, Min: 5, Max: 2000 |
 
+Showing a RUT or a person's name (display only; what is stored and searched does not change):
+
+- `input.FormatRUT("5992741-8")` → `"5.992.741-8"` (any way of writing it; an invalid value is returned untouched).
+- `input.FormatName("juan de dios pérez")` → `"Juan de Dios Pérez"` (every word capitalised, the particles `de`, `del`, `la`, `las`, `los`, `y`, `e` stay lower case after the first word).
+
 **`Number` vs `Decimal`:** both render the same `<input type="number">`. The difference is
 `Storage()` — `Number()` reports `model.FieldInt` (int64), `Decimal()` reports `model.FieldFloat`
 (float64). Use `Decimal` for any field with fractional precision (price, measurements,

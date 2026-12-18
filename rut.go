@@ -62,6 +62,21 @@ func NormalizeRUT(value string) (string, error) {
 	return body + "-" + dv, nil
 }
 
+// FormatRUT is the one way a RUT is SHOWN to a person: the body with its thousands separated and the check digit after
+// a hyphen, "5.992.741-8" — far easier to read than "5992741-8". It accepts any way of writing the RUT (see NormalizeRUT).
+// Stored and searched RUTs stay in the canonical form of NormalizeRUT; this is for display only. A value that is not a valid
+// RUT is returned untouched, never hidden or guessed.
+//
+// Example: input.FormatRUT("5992741-8") // "5.992.741-8"
+func FormatRUT(value string) string {
+	canonical, err := NormalizeRUT(value)
+	if err != nil {
+		return value
+	}
+	last := len(canonical) - 1 // canonical is "body-DV": the hyphen is just before the check digit
+	return fmt.Convert(canonical[:last-1]).Thousands().String() + "-" + canonical[last:]
+}
+
 // RutCheckDigit returns the check digit ("0"-"9" or "K") of a RUT body made only of digits (modulo 11).
 //
 // Example: input.RutCheckDigit("8123456") // "6"
