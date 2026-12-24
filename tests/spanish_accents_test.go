@@ -6,7 +6,7 @@ import (
 	"webtyp.com/input"
 )
 
-// A free-text field typed by people who write in Spanish takes the accented vowels: an address in Chillán, a search
+// A free-text field typed by people who write in Spanish takes the accented vowels: an address in Concepción, a search
 // for Pérez. A kind that leaves Tilde off rejects them with "character not allowed".
 func TestFreeTextKindsAcceptSpanishAccents(t *testing.T) {
 	cases := []struct {
@@ -14,9 +14,9 @@ func TestFreeTextKindsAcceptSpanishAccents(t *testing.T) {
 		in    input.Input
 		value string
 	}{
-		{"Address", input.Address(), "Gamero 849, Chillán"},
+		{"Address", input.Address(), "Avenida Pérez 120, Concepción"},
 		{"Search", input.Search(), "pérez"},
-		{"Text", input.Text(), "Ñuble y Chillán"},
+		{"Text", input.Text(), "Biobío y Concepción"},
 		{"Textarea", input.Textarea(), "Atención médica en Ñuble"},
 	}
 	for _, c := range cases {
