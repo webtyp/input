@@ -4,10 +4,10 @@ package input_test
 
 import (
 	"os"
-	"syscall/js"
 	"testing"
 
 	"webtyp.com/input"
+	"webtyp.com/js"
 	"webtyp.com/lang"
 )
 

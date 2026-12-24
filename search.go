@@ -6,6 +6,7 @@ type search_ struct{ Base }
 func Search() Input {
 	s := &search_{}
 	s.Letters = true
+	s.Tilde = true // a search for "Pérez" must type the é
 	s.Numbers = true
 	s.Spaces = true
 	s.Minimum = 0

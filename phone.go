@@ -39,3 +39,25 @@ func (p *phone) Clone(parentID, name string) Input {
 
 // SearchableText: a phone enters the row's text_search, so «9 1234 5678» finds it (model.SearchableText).
 func (p *phone) SearchableText() {}
+
+// FormatPhone is the one way a stored phone number is SHOWN: the country prefix, then the national digits in groups
+// of four counted from the end ("+56935442203" → "+56 9 3544 2203"). A value that is not an international number
+// is returned as it is. Numbers are stored as typed (international, digits only); this is for display only — a tel: link keeps the
+// stored value.
+//
+// Example: input.FormatPhone("+56935442203") // "+56 9 3544 2203"
+func FormatPhone(value string) string {
+	c, national, ok := country.Split(value)
+	if !ok || national == "" {
+		return value
+	}
+	out := "+" + c.Dial
+	first := len(national) % 4
+	if first > 0 {
+		out += " " + national[:first]
+	}
+	for i := first; i < len(national); i += 4 {
+		out += " " + national[i:i+4]
+	}
+	return out
+}

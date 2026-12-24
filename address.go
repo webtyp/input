@@ -6,6 +6,7 @@ type address struct{ Base }
 func Address() Input {
 	a := &address{}
 	a.Letters = true
+	a.Tilde = true // "Chillán", "Ñuble": Spanish addresses carry accents
 	a.Numbers = true
 	a.Spaces = true
 	a.Extra = []rune{'.', ',', '#', '-', '/', '(', ')'}

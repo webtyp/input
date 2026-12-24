@@ -39,3 +39,6 @@
 | [TestSearchableText_OtherKindsStayOut](../tests/searchable_text_test.go) | `Textarea`, `Address`, `Select`, `Checkbox`, `Gender`, `Password` do not implement it |
 | [TestFile_AcceptsAnswersWhichTypesTheFieldTakes](../tests/file_test.go) | `input.ScanFile(1024).Accepts(filetype.JPEG)` → true; `input.DocumentFile(1024).Accepts(filetype.JPEG)` → false |
 | [TestFile_KeepsFullQualityStopsThePhotoShrinking](../tests/file_test.go) | `input.ScanFile(1024).ShrinksPhotos()` → true; `input.ScanFile(1024).KeepsFullQuality()`: `ShrinksPhotos()` → false, also on its `Clone`; `Accepts(filetype.PDF)` and `MaxBytes()` unchanged |
+| [TestFormatPhoneGroupsTheNationalDigits](../tests/phone_format_test.go) | `input.FormatPhone("+56935442203")` → `"+56 9 3544 2203"`; a number without `+` comes back unchanged |
+| [TestFreeTextKindsAcceptSpanishAccents](../tests/spanish_accents_test.go) | `Address().Validate("Gamero 849, Chillán")` → nil; `Search().Validate("Oftalmología")` → nil |
+| [TestSVGKindTakesIconMarkupAndRefusesAttacks](../tests/svg_kind_test.go) | `input.SVG().Validate(icon)` with a `currentColor` path → nil; markup with `script`, `href`, `foreignObject` or `&` → error |
