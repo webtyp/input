@@ -10,5 +10,5 @@ webtyp.com/js v0.1.15 h1:BJbulGvBc3vr5N1ADSOLFW105qxrHHhfuTxb0WE5SbY=
 webtyp.com/js v0.1.15/go.mod h1:X05JRShdgyOlTYsIgu+8MwijUoxcCffMsLmFsjRk0tk=
 webtyp.com/lang v0.1.30 h1:McOf5IMBEXIq9DQV3yNi61yIe+q2bKxbwicqqavTSZw=
 webtyp.com/lang v0.1.30/go.mod h1:xSmfZOvn2xTRnqVx24/Js25nMG74/VJg1pefjXjjpao=
-webtyp.com/model v0.2.36 h1:3i7PSmMTtn5hD40aajdKduH/P7V8fs2zr4vDncV0NZQ=
-webtyp.com/model v0.2.36/go.mod h1:UQYKPyr+VmirnvSoWNmFgUDAijSlT2x3Ynn/QpUbkoU=
+webtyp.com/model v0.3.0 h1:2tueguJVCqVQPxrZV2T00F/j0A9333BDOC6kuly19Kg=
+webtyp.com/model v0.3.0/go.mod h1:UQYKPyr+VmirnvSoWNmFgUDAijSlT2x3Ynn/QpUbkoU=
