@@ -168,7 +168,7 @@ func Test_Validation(t *testing.T) {
 		{"Textarea", "valid long", "IRRITACION EN PIEL DE ROSTRO. ALERGIAS NO.", "", nil, false},
 		{"Textarea", "valid with newline", "Line one.\nLine two.", "", nil, false},
 		{"Textarea", "empty", "", "chars", nil, false},
-		{"Textarea", "too short", "Hi", "chars", nil, false},
+		{"Textarea", "short answer", "ok", "", nil, false},
 	}
 
 	for _, c := range cases {

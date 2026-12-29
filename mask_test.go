@@ -33,7 +33,7 @@ func TestMasked_DoesNotAffectValidation(t *testing.T) {
 	if err := inp.Validate("ok value"); err != nil {
 		t.Errorf("masked Text() rejected a value its own charset allows: %v", err)
 	}
-	if err := inp.Validate("bad:value"); err == nil {
+	if err := inp.Validate("bad<value"); err == nil {
 		t.Error("masked Text() must still reject a character its charset disallows")
 	}
 }

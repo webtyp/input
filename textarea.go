@@ -10,8 +10,9 @@ func Textarea() Input {
 	t.Tilde = true
 	t.Spaces = true
 	t.BreakLine = true
-	t.Extra = []rune{'.', ',', '-', '_', ':', ';', '(', ')', '$', '#', '!', '?'}
-	t.Minimum = 5
+	t.Tab = true
+	t.Extra = proseSigns
+	t.Minimum = 1
 	t.Maximum = 2000
 	t.FullWidth = true
 	t.InitBase("", "", "textarea")

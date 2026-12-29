@@ -35,8 +35,11 @@ no `errors` or `strconv` from the standard library.
 | `Rut` | `text` | Chilean RUT `XXXXXXX-D`, verifies check digit |
 | `Search` | `search` | Letters, Numbers, Spaces, Min: 0, Max: 100 — optional |
 | `Select` | `select` | Value must match one of the registered `Options.Key` |
-| `Text` | `text` | Letters, Numbers, `. , ( )`, Min: 2, Max: 100 |
-| `Textarea` | `textarea` | Wide char set incl. `\n`, Min: 5, Max: 2000 |
+| `Text` | `text` | Letters, Numbers, Spaces and the prose signs (below), Min: 2, Max: 100 |
+| `Textarea` | `textarea` | Letters, Numbers, Spaces, `\n`, tab and the prose signs (below), Min: 1, Max: 2000 |
+
+**Prose signs** (`prose.go`, shared by `Text` and `Textarea`): what a person writes in a sentence — `120/80`, `(+)`, `95%`, `2-3 times`, `38°` —
+never the HTML-dangerous `<`, `>`, `&`, `"`, `'`.
 
 Showing a RUT or a person's name (display only; what is stored and searched does not change):
 

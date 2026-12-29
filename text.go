@@ -9,7 +9,7 @@ func Text() Input {
 	t.Tilde = true
 	t.Numbers = true
 	t.Spaces = true
-	t.Extra = []rune{'.', ',', '(', ')'}
+	t.Extra = proseSigns
 	t.Minimum = 2
 	t.Maximum = 100
 	t.InitBase("", "", "text")

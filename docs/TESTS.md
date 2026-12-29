@@ -42,3 +42,5 @@
 | [TestFormatPhoneGroupsTheNationalDigits](../tests/phone_format_test.go) | `input.FormatPhone("+56935442203")` → `"+56 9 3544 2203"`; a number without `+` comes back unchanged |
 | [TestFreeTextKindsAcceptSpanishAccents](../tests/spanish_accents_test.go) | `Address().Validate("Avenida Pérez 120, Concepción")` → nil; `Search().Validate("Oftalmología")` → nil |
 | [TestSVGKindTakesIconMarkupAndRefusesAttacks](../tests/svg_kind_test.go) | `input.SVG().Validate(icon)` with a `currentColor` path → nil; markup with `script`, `href`, `foreignObject` or `&` → error |
+| [TestFreeTextKindsAcceptProse](../tests/prose_signs_test.go) | `Text` and `Textarea` accept what people write: `120/80`, `(+)`, `95%`, short answers; `Textarea` also a pasted tab |
+| [TestFreeTextKindsRefuseHTMLSigns](../tests/prose_signs_test.go) | Both refuse `<`, `>`, `&` and quotes |
